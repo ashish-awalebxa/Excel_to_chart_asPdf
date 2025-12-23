@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.File;
 
+@Service
 public class PdfService {
     public void CreatePdf(File image, String output) throws Exception{
         PdfWriter writer = new PdfWriter(output);
