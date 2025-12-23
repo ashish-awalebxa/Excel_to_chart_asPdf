@@ -11,23 +11,27 @@ import java.util.Map;
 
 @Service
 public class ChartService {
-    public File generateChart(Map<String,Integer> data) throws Exception{
+
+    public File generateBarChart(
+            Map<String, Map<String, Double>> data) throws Exception {
+
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-        data.forEach((k,v)->{
-            dataset.addValue(v,"Sales",v);
+
+        data.forEach((label, seriesMap) -> {
+            seriesMap.forEach((series, value) -> {
+                dataset.addValue(value, series, label);
+            });
         });
+
         JFreeChart chart = ChartFactory.createBarChart(
-                "Monthly Sales",
-                "Month",
-                "Amount",
+                "Report",
+                "Category",
+                "Value",
                 dataset
         );
+
         File file = new File("chart.png");
-        ChartUtils.saveChartAsPNG(file,chart,600,400);
+        ChartUtils.saveChartAsPNG(file, chart, 700, 450);
         return file;
-
-
-
-//        return null;
     }
 }

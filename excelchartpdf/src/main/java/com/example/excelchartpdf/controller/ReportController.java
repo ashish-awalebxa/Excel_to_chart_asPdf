@@ -27,8 +27,8 @@ public class ReportController {
 
     @GetMapping("/generate")
     public String generate() throws Exception{
-        Map<String,Integer> data = excelReaderService.readExcel("C:\\Users\\AshishSatishAwale\\Downloads\\excelchartpdf\\excelchartpdf\\data.xlsx");
-        File chart = chartService.generateChart(data);
+        Map<String, Map<String, Double>> data = excelReaderService.readExcel("data.xlsx");
+        File chart = chartService.generateBarChart(data);
         pdfService.CreatePdf(chart,"Report.pdf");
         return "PDF Generated";
     }
